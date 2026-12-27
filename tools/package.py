@@ -3,6 +3,7 @@ import argparse
 import hashlib
 from pathlib import Path
 import re
+import shutil
 import subprocess
 import tempfile
 import xml.etree.ElementTree as ET
@@ -79,7 +80,17 @@ def package(game):
                 raise SystemExit(f"ZIP round trip failed: {name}")
         run(TEST.parent / "bin/Release/net6.0/PlanCheck.dll", cwd=tmp / "install")
         digest = hashlib.sha256(archive.read_bytes()).hexdigest()
-        archive.replace(dest / filename)
+        # Moving a file out of TemporaryDirectory preserves its private Windows
+        # ACL. Create the final file in dist so it inherits dist's permissions.
+        with tempfile.NamedTemporaryFile(dir=dest, delete=False, suffix=".part") as out:
+            staged = Path(out.name)
+        try:
+            shutil.copyfile(archive, staged)
+            if hashlib.sha256(staged.read_bytes()).hexdigest() != digest:
+                raise SystemExit("Staged archive failed integrity check.")
+            staged.replace(dest / filename)
+        finally:
+            staged.unlink(missing_ok=True)
     (dest / (filename + ".sha256")).write_text(f"{digest}  {filename}\n", encoding="ascii")
     print(f"{dest / filename}\nSHA256 {digest}")
 
