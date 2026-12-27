@@ -1,0 +1,16 @@
+**/bin/
+**/obj/
+**/__pycache__/
+.vs/
+.idea/
+dist/
+*.pdb
+*.dll
+*.zip
+*.log
+*.cfg
+*.user
+*.suo
+/BepInEx/
+/Cryo_Data/
+/dotnet/

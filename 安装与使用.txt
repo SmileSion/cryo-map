@@ -1,0 +1,55 @@
+CryoAtlas 0.4.1  |  CRYO 中文地图
+适用 Windows x64 · Steam 版 · BepInEx 6 Unity IL2CPP x64
+
+【已经能用 BepInEx 加载 CRYO Mod】
+
+1. 完全退出游戏。打开 Steam 库，右键 CRYO → 管理 → 浏览本地文件。
+   找到 Cryo.exe 所在的文件夹，这就是游戏根目录。
+2. 先解压 ZIP，再把包里的 BepInEx 文件夹复制到游戏根目录，选择合并。
+   只需复制这个文件夹。不要把整个 ZIP 放进 plugins，也不要多套一层 BepInEx。
+   更新旧版前，请把旧的 CryoAtlas 插件文件夹和配置备份到游戏目录以外。
+3. 检查以下两个文件是否都在正确位置。
+   BepInEx\plugins\CryoAtlas\CryoAtlas.dll
+   BepInEx\plugins\CryoAtlas\Delta7.plan.gz
+4. 从 Steam 启动 CRYO，进入任务后查看右上角。主菜单没有地图。
+
+【从未安装过 Mod】
+
+本包只包含地图插件。直接解压到未安装加载器的游戏目录不会生效。
+请先安装支持 CRYO 的 BepInEx 6 Unity IL2CPP Windows x64 加载器。
+本版本实机使用的组合为 Unity 6000.3.21f1、BepInEx 6.0.0-be.794、
+Il2CppInterop 1.6.0-ci.1191，已应用 #284 兼容修复。
+原版 be.794 在此游戏版本上需要该修复，请勿将同一补丁套用到其他版本。
+
+可参考上游 CryoKit 的安装说明，在其发布页查找 0.9.0 版本。
+https://github.com/HinanaTenshi/CryoKit/releases/tag/v0.9.0
+上游 CryoKit-Setup-0.9.0.exe 也会安装 CryoKit 插件。若通过它准备加载器，
+请在游戏关闭时把 BepInEx\plugins\CryoKit 移到游戏目录外，再按上面的步骤
+安装 CryoAtlas。保留加载器。这样可以避免出现两张地图和快捷键冲突。
+已有兼容加载器的玩家无需重复安装。游戏更新后请先核对版本。
+
+【怎么用】
+
+M          显示或隐藏右上角小地图
+按住 N     临时看当前整层，松开收起
+轻按 N     固定整层图，再轻按一次收起
+黄色箭头   当前玩家及朝向，地图上方为北
+门的颜色   绿为可开启，青为已打开，红为已上锁，灰为未启用
+
+【调整大小】
+
+成功加载后退出游戏，用记事本打开 BepInEx\config\dev.cryoatlas.locator.cfg。
+修改 [Minimap] 下已有的同名行，保存并重启。不要改 # 开头的注释。
+MapSize = 208       小地图边长，想少挡画面可改为 176
+ViewMeters = 36     视野宽度，想看清近处可改为 24
+VisibleOnStart = true    改为 false 后只在按键时看图
+所有 38 项设置、截图和常见问题见同一压缩包里的 CONFIG.md，可用记事本打开。
+
+【排查与卸载】
+
+没有地图时，先在任务里按 M 或 N，然后查看 BepInEx\LogOutput.log。
+找到 Loading [CryoAtlas 0.4.1] 表示插件已加载。若连日志也没有，请先检查加载器。
+Delta-7 显示简图时，请检查底图文件和 LevelJoinGap = 4。船上等场景显示简图属正常。
+若与旧版冲突，请确保 plugins 下只有一份 CryoAtlas.dll，备份应放在 plugins 之外。
+卸载时退出游戏，把 BepInEx\plugins\CryoAtlas 移到游戏目录外即可。
+本包不会覆盖已有配置。升级后仍显示很大的小地图时，请检查旧配置中的 MapSize。
